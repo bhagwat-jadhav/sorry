@@ -3,9 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#ffb6cb">
-<title>For My Favourite Person ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff9dbb">
+<title>A Little Something For You ❤️</title>
 
 <style>
 * {
@@ -17,221 +17,325 @@
 body {
     min-height: 100svh;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(145deg, #ffdae8, #ff9fbc, #ffc5d8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    overflow: hidden;
+    background: linear-gradient(135deg,#ffb6cc,#ffdae8,#ffc1d6);
+    color: #78344e;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
-.card {
+.screen {
+    min-height: 100svh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 18px;
+    text-align: center;
+    animation: fade 0.8s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.content {
     width: 100%;
     max-width: 420px;
-    padding: 30px 22px;
-    background: rgba(255,255,255,0.93);
-    border-radius: 28px;
-    text-align: center;
-    box-shadow: 0 15px 45px rgba(180,30,90,0.2);
-    position: relative;
-    z-index: 2;
-    animation: appear 1s ease;
+    background: rgba(255,255,255,.88);
+    border-radius: 30px;
+    padding: 32px 23px;
+    box-shadow: 0 15px 45px #b82e6340;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes fade {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
 }
 
-.teddy {
+.emoji {
     font-size: 85px;
+    margin-bottom: 18px;
     animation: bounce 2s infinite;
 }
 
 @keyframes bounce {
-    50% { transform: translateY(-12px); }
+    50% {transform:translateY(-12px);}
 }
 
 h1 {
     color: #e63970;
     font-size: 29px;
-    margin: 15px 0;
+    margin-bottom: 18px;
 }
 
-.message {
-    color: #754050;
+p {
     font-size: 16px;
     line-height: 1.8;
-    margin: 18px 0;
-}
-
-.highlight {
-    color: #e63970;
-    font-weight: bold;
-}
-
-h3 {
-    color: #d6336c;
-    font-size: 19px;
-    margin-top: 20px;
-}
-
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 25px;
+    margin: 16px 0;
 }
 
 button {
-    min-width: 115px;
-    padding: 15px 22px;
     border: none;
+    padding: 15px 25px;
     border-radius: 40px;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
+    margin: 10px 5px;
     cursor: pointer;
-    touch-action: manipulation;
-}
-
-#yes {
     background: #e63970;
     color: white;
-    box-shadow: 0 5px 15px #e6397060;
+    box-shadow: 0 5px 15px #e6397050;
+    transition: .3s;
 }
 
-#no {
-    background: #ffe5ee;
+button:active {
+    transform: scale(.94);
+}
+
+.secondary {
+    background: #ffe4ed;
     color: #d6336c;
 }
 
-#surprise {
-    display: none;
-    margin-top: 25px;
-    color: #d6336c;
-    line-height: 1.8;
-    animation: appear 1s ease;
+input[type=range] {
+    width: 100%;
+    accent-color: #e63970;
+    margin: 20px 0;
+}
+
+.letter {
+    background: #fff0f5;
+    border-radius: 20px;
+    padding: 22px;
+    text-align: left;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    animation: shake 1.5s infinite;
+}
+
+@keyframes shake {
+    0%,100% {transform:rotate(0);}
+    25% {transform:rotate(-7deg);}
+    75% {transform:rotate(7deg);}
 }
 
 .heart {
     position: fixed;
     bottom: -30px;
-    font-size: 22px;
     pointer-events: none;
     animation: float 6s linear forwards;
-    z-index: 1;
+    z-index: 5;
 }
 
 @keyframes float {
     to {
-        transform: translateY(-110svh) rotate(360deg);
-        opacity: 0;
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
     }
 }
 
-.footer {
-    margin-top: 25px;
-    color: #c66a88;
-    font-size: 12px;
-}
-
-@media (max-width: 360px) {
-    .card { padding: 25px 16px; }
-    h1 { font-size: 25px; }
-    .message { font-size: 14px; }
-    .teddy { font-size: 70px; }
+.small {
+    color:#c77995;
+    font-size:12px;
+    margin-top:22px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-
-    <div class="teddy">🧸❤️</div>
-
-    <h1>I'm Sorry, My Love!</h1>
-
-    <p class="message">
-        Hey Beautiful! 🥺<br><br>
-
-        I know things haven't been perfect,
-        and I am genuinely sorry if I hurt you.
-
-        I never wanted to make you sad.
-        Your happiness means a lot to me.
-
+<!-- SCREEN 1 -->
+<section class="screen active" id="s1">
+<div class="content">
+    <div class="emoji">💌</div>
+    <h1>Hey, Beautiful!</h1>
+    <p>
+        Someone has a little message for you...
         <br><br>
+        And that someone is missing your smile. 🥺
+    </p>
+    <button onclick="show('s2')">Open your surprise 💗</button>
+    <div class="small">A little website made just for you ❤️</div>
+</div>
+</section>
 
-        <span class="highlight">
-        I can't promise to be perfect,
-        but I can promise to keep trying
-        and understand you better. ❤️
-        </span>
+<!-- SCREEN 2 -->
+<section class="screen" id="s2">
+<div class="content">
+    <div class="emoji">🐻🌹</div>
+    <h1>Before You Go...</h1>
+    <p>
+        I have one small question.
+        <br><br>
+        How angry are you with me right now? 🥺
     </p>
 
-    <h3>Can we start again? 🥹</h3>
+    <input type="range" min="0" max="100" value="50"
+    id="anger" oninput="updateAnger()">
 
-    <div class="buttons">
-        <button id="yes" onclick="forgive()">Yes ❤️</button>
-        <button id="no" onclick="moveNo()">No 🙈</button>
-    </div>
+    <h3 id="angerText">A little angry? 🙈</h3>
 
-    <div id="surprise">
-        <div style="font-size:65px">💖🥹💖</div>
-        <h2>Thank You, My Love!</h2>
-        <p>
-            Your smile means more than you know.
-            <br><br>
-            I'll listen more, understand better
-            and work on my mistakes.
-            <br><br>
-            Sending you the biggest hug! 🤗
-        </p>
-    </div>
-
-    <div class="footer">
-        Made with ❤️ just for you
-    </div>
-
+    <button onclick="show('s3')">Next 💕</button>
 </div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="s3">
+<div class="content">
+    <div class="emoji">🥺❤️</div>
+    <h1>I Am Truly Sorry</h1>
+
+    <div class="letter">
+        Dear My Favourite Person,<br><br>
+
+        I know I made a mistake, and I don't want
+        to pretend that everything is okay.
+
+        I'm sorry for hurting you.
+
+        You deserve to be heard, respected and
+        understood. I want to do better, not just
+        say better things.
+
+        <br><br>
+        I may not be perfect, but I genuinely
+        care about you. ❤️
+
+        <br><br>
+        Always yours. 💗
+    </div>
+
+    <button onclick="show('s4')">One more surprise 🎁</button>
+</div>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="s4">
+<div class="content">
+    <h1>A Little Gift For You!</h1>
+    <p>Tap the gift box to open it. 🎀</p>
+
+    <div class="gift" onclick="openGift()" id="gift">🎁</div>
+
+    <div id="giftMessage" style="display:none">
+        <div class="emoji">💐</div>
+        <h2 style="color:#e63970">A bouquet of love!</h2>
+        <p>
+            If I could, I would give you a flower
+            for every time I made you smile,
+            and a hug for every time I made you sad.
+        </p>
+        <button onclick="show('s5')">Last question 🥹</button>
+    </div>
+</div>
+</section>
+
+<!-- SCREEN 5 -->
+<section class="screen" id="s5">
+<div class="content">
+    <div class="emoji">🧸💗</div>
+    <h1>Can We Start Again?</h1>
+    <p>
+        I don't expect you to forget what happened.
+        I just hope you give me a chance to make things better.
+        <br><br>
+        Will you forgive me? 🥺
+    </p>
+
+    <button onclick="finalYes()">Yes, I forgive you ❤️</button>
+    <button class="secondary" onclick="show('s6')">
+        I need some time 💕
+    </button>
+</div>
+</section>
+
+<!-- SCREEN 6 -->
+<section class="screen" id="s6">
+<div class="content">
+    <div class="emoji">🌷🤗</div>
+    <h1>That's Okay ❤️</h1>
+    <p>
+        Take all the time you need.
+        I won't rush you.
+        <br><br>
+        Your feelings matter to me,
+        and I'm ready to listen whenever you're ready.
+    </p>
+    <button onclick="show('s3')">Read my letter again 💌</button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final">
+<div class="content">
+    <div class="emoji">🥹💖</div>
+    <h1>You Mean So Much To Me!</h1>
+    <p>
+        Thank you for hearing me out.
+        <br><br>
+        I'll show you through my actions
+        that I mean every word.
+        <br><br>
+        One smile from you makes my day. ❤️
+    </p>
+    <h2>Lots of love! 💗</h2>
+</div>
+</section>
 
 <script>
-function forgive() {
-    document.getElementById("surprise").style.display = "block";
-    document.querySelector(".buttons").style.display = "none";
-    document.querySelector("h3").style.display = "none";
-    createHearts(35);
+function show(id) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
 }
 
-function moveNo() {
-    const btn = document.getElementById("no");
-    const maxX = window.innerWidth - btn.offsetWidth - 10;
-    const maxY = window.innerHeight - btn.offsetHeight - 10;
+function updateAnger() {
+    const value = document.getElementById('anger').value;
+    let text;
 
-    btn.style.position = "fixed";
-    btn.style.left = Math.max(10, Math.random() * maxX) + "px";
-    btn.style.top = Math.max(10, Math.random() * maxY) + "px";
+    if(value < 25) text = "Not too angry? 🥰";
+    else if(value < 50) text = "A little upset? 🥺";
+    else if(value < 75) text = "Quite angry? 😭";
+    else text = "Oh no! Very angry! 🙈";
+
+    document.getElementById('angerText').innerText = text;
 }
 
-function createHeart() {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.textContent = ["❤️", "💗", "💕", "💖"][Math.floor(Math.random()*4)];
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (4 + Math.random()*3) + "s";
-
-    document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 7500);
+function openGift() {
+    document.getElementById('gift').style.display = 'none';
+    document.getElementById('giftMessage').style.display = 'block';
+    hearts(25);
 }
 
-function createHearts(count) {
-    for (let i = 0; i < count; i++) {
-        setTimeout(createHeart, i * 100);
+function finalYes() {
+    hearts(50);
+    show('final');
+}
+
+function hearts(count) {
+    for(let i=0;i<count;i++) {
+        setTimeout(() => {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerText = ['❤️','💗','💕','💖','🌸'][
+                Math.floor(Math.random()*5)
+            ];
+            h.style.left = Math.random()*100+'vw';
+            h.style.fontSize = (18+Math.random()*20)+'px';
+            h.style.animationDuration = (3+Math.random()*4)+'s';
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(),7000);
+        },i*70);
     }
 }
 
-setInterval(createHeart, 650);
+setInterval(() => hearts(1), 900);
 </script>
 
 </body>
