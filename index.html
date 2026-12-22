@@ -3,8 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I'm Sorry ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#ffb6cb">
+<title>For My Favourite Person ❤️</title>
 
 <style>
 * {
@@ -14,24 +15,32 @@
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    min-height: 100svh;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #ffd6e7, #ff9ebc, #ffc3d6);
+    background: linear-gradient(145deg, #ffdae8, #ff9fbc, #ffc5d8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
     overflow: hidden;
 }
 
 .card {
-    width: 90%;
-    max-width: 430px;
-    padding: 35px 25px;
-    background: rgba(255,255,255,0.92);
-    border-radius: 25px;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 22px;
+    background: rgba(255,255,255,0.93);
+    border-radius: 28px;
     text-align: center;
-    box-shadow: 0 15px 40px #d6338460;
+    box-shadow: 0 15px 45px rgba(180,30,90,0.2);
+    position: relative;
     z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .teddy {
@@ -39,16 +48,21 @@ body {
     animation: bounce 2s infinite;
 }
 
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
 h1 {
     color: #e63970;
+    font-size: 29px;
     margin: 15px 0;
 }
 
 .message {
     color: #754050;
-    line-height: 1.7;
-    margin: 15px 0;
     font-size: 16px;
+    line-height: 1.8;
+    margin: 18px 0;
 }
 
 .highlight {
@@ -56,69 +70,77 @@ h1 {
     font-weight: bold;
 }
 
+h3 {
+    color: #d6336c;
+    font-size: 19px;
+    margin-top: 20px;
+}
+
 .buttons {
-    margin-top: 25px;
     display: flex;
     justify-content: center;
     gap: 15px;
+    margin-top: 25px;
 }
 
 button {
-    padding: 12px 28px;
+    min-width: 115px;
+    padding: 15px 22px;
     border: none;
-    border-radius: 30px;
-    font-size: 16px;
+    border-radius: 40px;
+    font-size: 17px;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    touch-action: manipulation;
 }
 
 #yes {
     background: #e63970;
     color: white;
-}
-
-#yes:hover {
-    transform: scale(1.1);
-    background: #c9184a;
+    box-shadow: 0 5px 15px #e6397060;
 }
 
 #no {
-    background: #eee;
-    color: #555;
-}
-
-.heart {
-    position: absolute;
-    bottom: -30px;
-    color: #fff;
-    font-size: 22px;
-    animation: float 7s linear infinite;
-    opacity: 0.8;
-}
-
-@keyframes float {
-    from {
-        transform: translateY(0) rotate(0);
-        opacity: 1;
-    }
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    background: #ffe5ee;
+    color: #d6336c;
 }
 
 #surprise {
     display: none;
-    margin-top: 20px;
-    color: #e63970;
+    margin-top: 25px;
+    color: #d6336c;
     line-height: 1.8;
+    animation: appear 1s ease;
 }
 
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: float 6s linear forwards;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110svh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 25px;
+    color: #c66a88;
+    font-size: 12px;
+}
+
+@media (max-width: 360px) {
+    .card { padding: 25px 16px; }
+    h1 { font-size: 25px; }
+    .message { font-size: 14px; }
+    .teddy { font-size: 70px; }
+}
 </style>
 </head>
 
@@ -128,30 +150,27 @@ button {
 
     <div class="teddy">🧸❤️</div>
 
-    <h1>I'm Really Sorry!</h1>
+    <h1>I'm Sorry, My Love!</h1>
 
     <p class="message">
-        Hey Beautiful ❤️,<br><br>
+        Hey Beautiful! 🥺<br><br>
 
-        I know I may have hurt you, and honestly,
-        that was never what I wanted.
+        I know things haven't been perfect,
+        and I am genuinely sorry if I hurt you.
 
-        I might not always be perfect, but my feelings
-        for you are genuine.
-
-        <br><br>
-
-        I don't want my ego to be bigger than
-        your smile.
+        I never wanted to make you sad.
+        Your happiness means a lot to me.
 
         <br><br>
 
         <span class="highlight">
-        You are special to me. Please forgive me. ❤️
+        I can't promise to be perfect,
+        but I can promise to keep trying
+        and understand you better. ❤️
         </span>
     </p>
 
-    <h3>Will you forgive me? 🥺</h3>
+    <h3>Can we start again? 🥹</h3>
 
     <div class="buttons">
         <button id="yes" onclick="forgive()">Yes ❤️</button>
@@ -159,16 +178,20 @@ button {
     </div>
 
     <div id="surprise">
-        <h2>YAYYYY! 🥹❤️</h2>
+        <div style="font-size:65px">💖🥹💖</div>
+        <h2>Thank You, My Love!</h2>
         <p>
-            Thank you for giving me another chance.
-            <br>
-            I promise to listen, understand and do better.
+            Your smile means more than you know.
             <br><br>
-            You deserve happiness, always. 💗
-            <br>
-            Lots of love! 🫶
+            I'll listen more, understand better
+            and work on my mistakes.
+            <br><br>
+            Sending you the biggest hug! 🤗
         </p>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for you
     </div>
 
 </div>
@@ -178,29 +201,37 @@ function forgive() {
     document.getElementById("surprise").style.display = "block";
     document.querySelector(".buttons").style.display = "none";
     document.querySelector("h3").style.display = "none";
+    createHearts(35);
 }
 
 function moveNo() {
     const btn = document.getElementById("no");
+    const maxX = window.innerWidth - btn.offsetWidth - 10;
+    const maxY = window.innerHeight - btn.offsetHeight - 10;
+
     btn.style.position = "fixed";
-    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
-    btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    btn.style.left = Math.max(10, Math.random() * maxX) + "px";
+    btn.style.top = Math.max(10, Math.random() * maxY) + "px";
 }
 
-// Floating hearts
 function createHeart() {
     const heart = document.createElement("div");
     heart.className = "heart";
-    heart.innerHTML = "❤️";
+    heart.textContent = ["❤️", "💗", "💕", "💖"][Math.floor(Math.random()*4)];
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    heart.style.animationDuration = (4 + Math.random()*3) + "s";
 
     document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 8000);
+    setTimeout(() => heart.remove(), 7500);
 }
 
-setInterval(createHeart, 400);
+function createHearts(count) {
+    for (let i = 0; i < count; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+setInterval(createHeart, 650);
 </script>
 
 </body>
