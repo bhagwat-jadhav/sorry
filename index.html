@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ff9ebc, #ffc3d6);
+    overflow: hidden;
+}
+
+.card {
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px #d6338460;
+    z-index: 2;
+}
+
+.teddy {
+    font-size: 85px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    color: #e63970;
+    margin: 15px 0;
+}
+
+.message {
+    color: #754050;
+    line-height: 1.7;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.highlight {
+    color: #e63970;
+    font-weight: bold;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #e63970;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+    background: #c9184a;
+}
+
+#no {
+    background: #eee;
+    color: #555;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #fff;
+    font-size: 22px;
+    animation: float 7s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    color: #e63970;
+    line-height: 1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="teddy">🧸❤️</div>
+
+    <h1>I'm Really Sorry!</h1>
+
+    <p class="message">
+        Hey Beautiful ❤️,<br><br>
+
+        I know I may have hurt you, and honestly,
+        that was never what I wanted.
+
+        I might not always be perfect, but my feelings
+        for you are genuine.
+
+        <br><br>
+
+        I don't want my ego to be bigger than
+        your smile.
+
+        <br><br>
+
+        <span class="highlight">
+        You are special to me. Please forgive me. ❤️
+        </span>
+    </p>
+
+    <h3>Will you forgive me? 🥺</h3>
+
+    <div class="buttons">
+        <button id="yes" onclick="forgive()">Yes ❤️</button>
+        <button id="no" onclick="moveNo()">No 🙈</button>
+    </div>
+
+    <div id="surprise">
+        <h2>YAYYYY! 🥹❤️</h2>
+        <p>
+            Thank you for giving me another chance.
+            <br>
+            I promise to listen, understand and do better.
+            <br><br>
+            You deserve happiness, always. 💗
+            <br>
+            Lots of love! 🫶
+        </p>
+    </div>
+
+</div>
+
+<script>
+function forgive() {
+    document.getElementById("surprise").style.display = "block";
+    document.querySelector(".buttons").style.display = "none";
+    document.querySelector("h3").style.display = "none";
+}
+
+function moveNo() {
+    const btn = document.getElementById("no");
+    btn.style.position = "fixed";
+    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
